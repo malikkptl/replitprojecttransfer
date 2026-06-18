@@ -17,6 +17,7 @@ export function Navbar() {
   const NavLinks = () => (
     <>
       <Link href="/menu" className="text-foreground hover:text-primary transition-colors text-sm uppercase tracking-widest font-medium" onClick={() => setIsOpen(false)}>Menu</Link>
+      <Link href="/front-menu" className="text-foreground hover:text-primary transition-colors text-sm uppercase tracking-widest font-medium" onClick={() => setIsOpen(false)}>Full Menu</Link>
       <Link href="/custom-cake" className="text-foreground hover:text-primary transition-colors text-sm uppercase tracking-widest font-medium" onClick={() => setIsOpen(false)}>Custom Cakes</Link>
       <Link href="/gallery" className="text-foreground hover:text-primary transition-colors text-sm uppercase tracking-widest font-medium" onClick={() => setIsOpen(false)}>Gallery</Link>
     </>

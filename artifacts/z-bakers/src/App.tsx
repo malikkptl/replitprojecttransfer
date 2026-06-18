@@ -13,6 +13,7 @@ import ProductDetail from "@/pages/product-detail";
 import CustomCake from "@/pages/custom-cake";
 import Gallery from "@/pages/gallery";
 import Cart from "@/pages/cart";
+import FrontMenu from "@/pages/front-menu";
 import OrderConfirmation from "@/pages/order-confirmation";
 import CustomOrderConfirmation from "@/pages/custom-order-confirmation";
 
@@ -61,6 +62,7 @@ function App() {
                   <Route path="/custom-cake" component={CustomCake} />
                   <Route path="/gallery" component={Gallery} />
                   <Route path="/cart" component={Cart} />
+                  <Route path="/front-menu" component={FrontMenu} />
                   <Route path="/order-confirmation/:id" component={OrderConfirmation} />
                   <Route path="/custom-order-confirmation/:id" component={CustomOrderConfirmation} />
                   <Route component={NotFound} />
