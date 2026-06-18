@@ -25,19 +25,63 @@ export function Footer() {
           <div>
             <h4 className="font-serif text-xl mb-6 text-secondary">Visit Us</h4>
             <div className="flex flex-col gap-3 text-sm opacity-80">
-              <p>123 Bakery Lane</p>
-              <p>Sweet Town, ST 12345</p>
-              <p className="mt-2">Mon-Fri: 7am - 7pm</p>
-              <p>Sat-Sun: 8am - 6pm</p>
+              <p>167-D H Mustaq Solanki Street,</p>
+              <p>Defence Colony, Galla Godown,</p>
+              <p>Near UCO Bank, Jajmau,</p>
+              <p>Kanpur, UP 208010</p>
+              <a
+                href="https://maps.app.goo.gl/aLCCP8gubYj4rycK8"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="mt-1 hover:text-secondary transition-colors font-medium underline underline-offset-2"
+                data-testid="link-maps"
+              >
+                View on Google Maps
+              </a>
+              <p className="mt-2">Mon-Sat: 9am - 8pm</p>
+              <p>Sun: 9am - 4pm</p>
             </div>
           </div>
 
           <div>
             <h4 className="font-serif text-xl mb-6 text-secondary">Contact</h4>
             <div className="flex flex-col gap-3 text-sm opacity-80">
-              <a href="tel:+917011557448" className="hover:text-secondary transition-colors">+91 70115 57448</a>
+              <a href="tel:07860070444" className="hover:text-secondary transition-colors" data-testid="link-phone">
+                07860070444
+              </a>
               <a href="mailto:hello@zbakers.com" className="hover:text-secondary transition-colors">hello@zbakers.com</a>
-              <a href="https://wa.me/917011557448" target="_blank" rel="noopener noreferrer" className="mt-2 hover:text-secondary transition-colors font-medium">Message on WhatsApp</a>
+              <a
+                href="https://wa.me/917860070444"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="mt-1 hover:text-secondary transition-colors font-medium"
+                data-testid="link-whatsapp-footer"
+              >
+                Message on WhatsApp
+              </a>
+              <div className="pt-3 flex flex-col gap-2">
+                <p className="text-xs uppercase tracking-wider opacity-60 font-semibold">Order Online</p>
+                <a
+                  href="https://www.zomato.com/kanpur/z-bakers-jajmau/order"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="hover:text-secondary transition-colors font-medium flex items-center gap-2"
+                  data-testid="link-zomato"
+                >
+                  <span className="w-2 h-2 rounded-full bg-red-400 shrink-0" />
+                  Order on Zomato
+                </a>
+                <a
+                  href="https://www.swiggy.com/city/kanpur/z-bakers-defence-colony-jajmau-rest385504?utm_source=GooglePlaceOrder&utm_campaign=GoogleMap&is_retargeting=true&media_source=GooglePlaceOrder"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="hover:text-secondary transition-colors font-medium flex items-center gap-2"
+                  data-testid="link-swiggy"
+                >
+                  <span className="w-2 h-2 rounded-full bg-orange-400 shrink-0" />
+                  Order on Swiggy
+                </a>
+              </div>
             </div>
           </div>
         </div>

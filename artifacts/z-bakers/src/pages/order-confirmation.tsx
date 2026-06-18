@@ -1,7 +1,7 @@
 import { useGetOrder } from "@workspace/api-client-react";
 import { useParams, Link } from "wouter";
 import { Button } from "@/components/ui/button";
-import { CheckCircle2, Calendar, MapPin, ArrowRight } from "lucide-react";
+import { CheckCircle2, Calendar, MapPin, MessageCircle } from "lucide-react";
 import { format } from "date-fns";
 
 export default function OrderConfirmation() {
@@ -15,6 +15,11 @@ export default function OrderConfirmation() {
   if (!order) {
     return <div className="min-h-[60vh] flex items-center justify-center">Order not found</div>;
   }
+
+  const waMessage = encodeURIComponent(
+    `Hello Z-Bakers! I just placed order #${order.id} for pickup on ${order.pickupDate} at ${order.pickupTime}. Please confirm my order.`
+  );
+  const waUrl = `https://wa.me/917860070444?text=${waMessage}`;
 
   return (
     <div className="container mx-auto px-4 py-16 max-w-3xl">
@@ -41,7 +46,19 @@ export default function OrderConfirmation() {
               <MapPin className="w-5 h-5 text-primary shrink-0 mt-0.5" />
               <div>
                 <p className="font-medium text-foreground">Z-Bakers Artisan Bakery</p>
-                <p className="text-muted-foreground">123 Bakery Lane, Sweet Town</p>
+                <p className="text-muted-foreground text-sm leading-relaxed">
+                  167-D H Mustaq Solanki Street, Defence Colony,<br />
+                  Galla Godown, Near UCO Bank, Jajmau,<br />
+                  Kanpur, UP 208010
+                </p>
+                <a
+                  href="https://maps.app.goo.gl/aLCCP8gubYj4rycK8"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="text-primary hover:underline text-sm font-medium mt-1 inline-block"
+                >
+                  Get Directions
+                </a>
               </div>
             </div>
           </div>
@@ -51,6 +68,16 @@ export default function OrderConfirmation() {
           <Button asChild variant="outline" size="lg">
             <Link href="/menu">Continue Shopping</Link>
           </Button>
+          <a
+            href={waUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex items-center justify-center gap-2 px-6 py-3 bg-green-500 hover:bg-green-600 text-white font-medium rounded-lg transition-colors"
+            data-testid="button-whatsapp-confirmation"
+          >
+            <MessageCircle className="w-5 h-5" />
+            Confirm via WhatsApp
+          </a>
         </div>
       </div>
       
@@ -62,14 +89,15 @@ export default function OrderConfirmation() {
               <div>
                 <span className="font-medium">{item.quantity}x</span> {item.productName}
               </div>
-              <div className="font-medium text-primary">${(item.price * item.quantity).toFixed(2)}</div>
+              <div className="font-medium text-primary">Rs. {(item.price * item.quantity).toFixed(2)}</div>
             </li>
           ))}
         </ul>
         <div className="flex justify-between items-center pt-4 border-t border-border font-bold text-lg">
           <span>Total</span>
-          <span className="text-primary">${order.total.toFixed(2)}</span>
+          <span className="text-primary">Rs. {order.total.toFixed(2)}</span>
         </div>
+        <p className="text-sm text-muted-foreground mt-4 text-center">Payment is collected at pickup. Please bring cash or UPI.</p>
       </div>
     </div>
   );
