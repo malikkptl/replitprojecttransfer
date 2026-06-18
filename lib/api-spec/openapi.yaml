@@ -1,22 +1,37 @@
 openapi: 3.1.0
 info:
-  # Do not change the title, if the title changes, the import paths will be broken
   title: Api
   version: 0.1.0
-  description: API specification
+  description: Z-Bakers API specification
 servers:
   - url: /api
     description: Base API path
 tags:
   - name: health
     description: Health operations
+  - name: Products
+    description: Bakery product management
+  - name: Categories
+    description: Product categories
+  - name: Orders
+    description: Customer orders
+  - name: CustomOrders
+    description: Custom cake orders
+  - name: Gallery
+    description: Inspiration gallery
+  - name: PickupSlots
+    description: Pickup scheduling
+  - name: Admin
+    description: Admin operations
+  - name: Storage
+    description: Object storage upload and serving endpoints
+
 paths:
   /healthz:
     get:
       operationId: healthCheck
       tags: [health]
       summary: Health check
-      description: Returns server health status
       responses:
         "200":
           description: Healthy
@@ -24,13 +39,820 @@ paths:
             application/json:
               schema:
                 $ref: "#/components/schemas/HealthStatus"
+
+  # --- Products ---
+  /products:
+    get:
+      operationId: listProducts
+      tags: [Products]
+      summary: List all products with optional filters
+      parameters:
+        - name: category
+          in: query
+          schema: { type: string }
+        - name: glutenFree
+          in: query
+          schema: { type: string }
+        - name: vegan
+          in: query
+          schema: { type: string }
+        - name: nutFree
+          in: query
+          schema: { type: string }
+        - name: featured
+          in: query
+          schema: { type: string }
+      responses:
+        "200":
+          description: List of products
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/Product"
+    post:
+      operationId: createProduct
+      tags: [Products]
+      summary: Create a new product (admin)
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/ProductInput"
+      responses:
+        "201":
+          description: Created
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Product"
+
+  /products/{id}:
+    get:
+      operationId: getProduct
+      tags: [Products]
+      summary: Get a product by ID
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema: { type: integer }
+      responses:
+        "200":
+          description: Product
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Product"
+        "404":
+          description: Not found
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorEnvelope"
+    patch:
+      operationId: updateProduct
+      tags: [Products]
+      summary: Update a product (admin)
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema: { type: integer }
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/ProductUpdate"
+      responses:
+        "200":
+          description: Updated product
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Product"
+    delete:
+      operationId: deleteProduct
+      tags: [Products]
+      summary: Delete a product (admin)
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema: { type: integer }
+      responses:
+        "204":
+          description: Deleted
+
+  /products/featured:
+    get:
+      operationId: getFeaturedProducts
+      tags: [Products]
+      summary: Get featured products for homepage
+      responses:
+        "200":
+          description: Featured products
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/Product"
+
+  # --- Categories ---
+  /categories:
+    get:
+      operationId: listCategories
+      tags: [Categories]
+      summary: List all product categories
+      responses:
+        "200":
+          description: Categories
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/Category"
+    post:
+      operationId: createCategory
+      tags: [Categories]
+      summary: Create a category (admin)
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/CategoryInput"
+      responses:
+        "201":
+          description: Created
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Category"
+
+  # --- Orders ---
+  /orders:
+    get:
+      operationId: listOrders
+      tags: [Orders]
+      summary: List all orders (admin)
+      parameters:
+        - name: status
+          in: query
+          schema: { type: string }
+      responses:
+        "200":
+          description: Orders
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/Order"
+    post:
+      operationId: createOrder
+      tags: [Orders]
+      summary: Place a new order (guest checkout)
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/OrderInput"
+      responses:
+        "201":
+          description: Created order
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Order"
+
+  /orders/{id}:
+    get:
+      operationId: getOrder
+      tags: [Orders]
+      summary: Get an order by ID
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema: { type: integer }
+      responses:
+        "200":
+          description: Order
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Order"
+        "404":
+          description: Not found
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorEnvelope"
+
+  /orders/{id}/status:
+    patch:
+      operationId: updateOrderStatus
+      tags: [Orders]
+      summary: Update order status (admin)
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema: { type: integer }
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/StatusUpdate"
+      responses:
+        "200":
+          description: Updated order
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Order"
+
+  # --- Custom Cake Orders ---
+  /custom-orders:
+    get:
+      operationId: listCustomOrders
+      tags: [CustomOrders]
+      summary: List all custom cake orders (admin)
+      parameters:
+        - name: status
+          in: query
+          schema: { type: string }
+      responses:
+        "200":
+          description: Custom orders
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/CustomOrder"
+    post:
+      operationId: createCustomOrder
+      tags: [CustomOrders]
+      summary: Place a custom cake order
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/CustomOrderInput"
+      responses:
+        "201":
+          description: Created custom order
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/CustomOrder"
+
+  /custom-orders/{id}:
+    get:
+      operationId: getCustomOrder
+      tags: [CustomOrders]
+      summary: Get a custom cake order by ID
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema: { type: integer }
+      responses:
+        "200":
+          description: Custom order
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/CustomOrder"
+        "404":
+          description: Not found
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorEnvelope"
+
+  /custom-orders/{id}/status:
+    patch:
+      operationId: updateCustomOrderStatus
+      tags: [CustomOrders]
+      summary: Update custom order status (admin)
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema: { type: integer }
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/StatusUpdate"
+      responses:
+        "200":
+          description: Updated custom order
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/CustomOrder"
+
+  # --- Gallery ---
+  /gallery:
+    get:
+      operationId: listGallery
+      tags: [Gallery]
+      summary: List gallery items
+      responses:
+        "200":
+          description: Gallery items
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/GalleryItem"
+    post:
+      operationId: createGalleryItem
+      tags: [Gallery]
+      summary: Add a gallery item (admin)
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/GalleryItemInput"
+      responses:
+        "201":
+          description: Created gallery item
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/GalleryItem"
+
+  /gallery/{id}:
+    delete:
+      operationId: deleteGalleryItem
+      tags: [Gallery]
+      summary: Delete a gallery item (admin)
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema: { type: integer }
+      responses:
+        "204":
+          description: Deleted
+
+  # --- Pickup Slots ---
+  /pickup-slots:
+    get:
+      operationId: listPickupSlots
+      tags: [PickupSlots]
+      summary: List pickup slots for a date range
+      parameters:
+        - name: startDate
+          in: query
+          schema: { type: string }
+        - name: endDate
+          in: query
+          schema: { type: string }
+      responses:
+        "200":
+          description: Pickup slots
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/PickupSlot"
+    post:
+      operationId: createPickupSlot
+      tags: [PickupSlots]
+      summary: Create or block a pickup slot (admin)
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/PickupSlotInput"
+      responses:
+        "201":
+          description: Created
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/PickupSlot"
+
+  /pickup-slots/{id}:
+    patch:
+      operationId: updatePickupSlot
+      tags: [PickupSlots]
+      summary: Update a pickup slot (admin)
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema: { type: integer }
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/PickupSlotUpdate"
+      responses:
+        "200":
+          description: Updated slot
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/PickupSlot"
+    delete:
+      operationId: deletePickupSlot
+      tags: [PickupSlots]
+      summary: Delete a pickup slot (admin)
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema: { type: integer }
+      responses:
+        "204":
+          description: Deleted
+
+  # --- Admin Stats ---
+  /admin/stats:
+    get:
+      operationId: getAdminStats
+      tags: [Admin]
+      summary: Get admin dashboard statistics
+      responses:
+        "200":
+          description: Admin stats
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/AdminStats"
+
+  # --- Storage ---
+  /storage/uploads/request-url:
+    post:
+      tags: [Storage]
+      operationId: requestUploadUrl
+      summary: Request a presigned URL for file upload
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/UploadUrlRequest'
+      responses:
+        '200':
+          description: Presigned upload URL generated.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/UploadUrlResponse'
+        '400':
+          description: Missing or invalid required fields.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+        '500':
+          description: Failed to generate upload URL.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+  /storage/public-objects/{filePath}:
+    get:
+      tags: [Storage]
+      operationId: getPublicObject
+      summary: Serve a public asset
+      parameters:
+        - name: filePath
+          in: path
+          required: true
+          schema: { type: string }
+      responses:
+        '200':
+          description: Object content
+          content:
+            '*/*':
+              schema:
+                type: string
+                format: binary
+        '404':
+          description: File not found.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+  /storage/objects/{objectPath}:
+    get:
+      tags: [Storage]
+      operationId: getStorageObject
+      summary: Serve an object entity
+      parameters:
+        - name: objectPath
+          in: path
+          required: true
+          schema: { type: string }
+      responses:
+        '200':
+          description: Object content
+          content:
+            '*/*':
+              schema:
+                type: string
+                format: binary
+        '404':
+          description: Object not found.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+
 components:
   schemas:
     HealthStatus:
       type: object
+      required: [status]
       properties:
         status:
           type: string
-      required:
-        - status
 
+    ErrorEnvelope:
+      type: object
+      required: [error]
+      properties:
+        error:
+          type: string
+
+    # --- Product ---
+    Product:
+      type: object
+      required: [id, name, description, price, categoryId, imageUrl, isGlutenFree, isVegan, isNutFree, inStock, featured, createdAt]
+      properties:
+        id: { type: integer }
+        name: { type: string }
+        description: { type: string }
+        price: { type: number }
+        categoryId: { type: integer }
+        categoryName: { type: ["string", "null"] }
+        imageUrl: { type: string }
+        isGlutenFree: { type: boolean }
+        isVegan: { type: boolean }
+        isNutFree: { type: boolean }
+        inStock: { type: boolean }
+        featured: { type: boolean }
+        allergens: { type: ["string", "null"] }
+        ingredients: { type: ["string", "null"] }
+        createdAt: { type: string }
+
+    ProductInput:
+      type: object
+      required: [name, description, price, categoryId, imageUrl]
+      properties:
+        name: { type: string, minLength: 1 }
+        description: { type: string }
+        price: { type: number }
+        categoryId: { type: integer }
+        imageUrl: { type: string }
+        isGlutenFree: { type: boolean }
+        isVegan: { type: boolean }
+        isNutFree: { type: boolean }
+        inStock: { type: boolean }
+        featured: { type: boolean }
+        allergens: { type: string }
+        ingredients: { type: string }
+
+    ProductUpdate:
+      type: object
+      properties:
+        name: { type: string }
+        description: { type: string }
+        price: { type: number }
+        categoryId: { type: integer }
+        imageUrl: { type: string }
+        isGlutenFree: { type: boolean }
+        isVegan: { type: boolean }
+        isNutFree: { type: boolean }
+        inStock: { type: boolean }
+        featured: { type: boolean }
+        allergens: { type: string }
+        ingredients: { type: string }
+
+    # --- Category ---
+    Category:
+      type: object
+      required: [id, name, slug]
+      properties:
+        id: { type: integer }
+        name: { type: string }
+        slug: { type: string }
+        description: { type: ["string", "null"] }
+
+    CategoryInput:
+      type: object
+      required: [name, slug]
+      properties:
+        name: { type: string, minLength: 1 }
+        slug: { type: string, minLength: 1 }
+        description: { type: string }
+
+    # --- Order ---
+    OrderItem:
+      type: object
+      required: [productId, productName, quantity, price]
+      properties:
+        id: { type: integer }
+        productId: { type: integer }
+        productName: { type: string }
+        quantity: { type: integer }
+        price: { type: number }
+
+    OrderItemInput:
+      type: object
+      required: [productId, quantity, price]
+      properties:
+        productId: { type: integer }
+        quantity: { type: integer }
+        price: { type: number }
+
+    Order:
+      type: object
+      required: [id, customerName, customerEmail, customerPhone, pickupDate, pickupTime, status, total, items, createdAt]
+      properties:
+        id: { type: integer }
+        customerName: { type: string }
+        customerEmail: { type: string }
+        customerPhone: { type: string }
+        pickupDate: { type: string }
+        pickupTime: { type: string }
+        status: { type: string }
+        total: { type: number }
+        notes: { type: ["string", "null"] }
+        items:
+          type: array
+          items:
+            $ref: "#/components/schemas/OrderItem"
+        createdAt: { type: string }
+
+    OrderInput:
+      type: object
+      required: [customerName, customerEmail, customerPhone, pickupDate, pickupTime, items]
+      properties:
+        customerName: { type: string, minLength: 1 }
+        customerEmail: { type: string }
+        customerPhone: { type: string }
+        pickupDate: { type: string }
+        pickupTime: { type: string }
+        notes: { type: string }
+        items:
+          type: array
+          items:
+            $ref: "#/components/schemas/OrderItemInput"
+
+    # --- Custom Cake Order ---
+    CustomOrder:
+      type: object
+      required: [id, customerName, customerEmail, customerPhone, size, flavor, frosting, filling, pickupDate, pickupTime, status, createdAt]
+      properties:
+        id: { type: integer }
+        customerName: { type: string }
+        customerEmail: { type: string }
+        customerPhone: { type: string }
+        size: { type: string }
+        flavor: { type: string }
+        frosting: { type: string }
+        filling: { type: string }
+        decorationType: { type: ["string", "null"] }
+        customDescription: { type: ["string", "null"] }
+        inspirationImageUrl: { type: ["string", "null"] }
+        pickupDate: { type: string }
+        pickupTime: { type: string }
+        status: { type: string }
+        estimatedPrice: { type: ["number", "null"] }
+        adminNotes: { type: ["string", "null"] }
+        createdAt: { type: string }
+
+    CustomOrderInput:
+      type: object
+      required: [customerName, customerEmail, customerPhone, size, flavor, frosting, filling, pickupDate, pickupTime]
+      properties:
+        customerName: { type: string, minLength: 1 }
+        customerEmail: { type: string }
+        customerPhone: { type: string }
+        size: { type: string }
+        flavor: { type: string }
+        frosting: { type: string }
+        filling: { type: string }
+        decorationType: { type: string }
+        customDescription: { type: string }
+        inspirationImageUrl: { type: string }
+        pickupDate: { type: string }
+        pickupTime: { type: string }
+
+    StatusUpdate:
+      type: object
+      required: [status]
+      properties:
+        status: { type: string }
+        adminNotes: { type: string }
+        estimatedPrice: { type: number }
+
+    # --- Gallery ---
+    GalleryItem:
+      type: object
+      required: [id, imageUrl, title, createdAt]
+      properties:
+        id: { type: integer }
+        imageUrl: { type: string }
+        title: { type: string }
+        description: { type: ["string", "null"] }
+        featured: { type: boolean }
+        createdAt: { type: string }
+
+    GalleryItemInput:
+      type: object
+      required: [imageUrl, title]
+      properties:
+        imageUrl: { type: string }
+        title: { type: string }
+        description: { type: string }
+        featured: { type: boolean }
+
+    # --- Pickup Slots ---
+    PickupSlot:
+      type: object
+      required: [id, date, time, maxOrders, currentOrders, isBlocked]
+      properties:
+        id: { type: integer }
+        date: { type: string }
+        time: { type: string }
+        maxOrders: { type: integer }
+        currentOrders: { type: integer }
+        isBlocked: { type: boolean }
+        note: { type: ["string", "null"] }
+
+    PickupSlotInput:
+      type: object
+      required: [date, time]
+      properties:
+        date: { type: string }
+        time: { type: string }
+        maxOrders: { type: integer }
+        isBlocked: { type: boolean }
+        note: { type: string }
+
+    PickupSlotUpdate:
+      type: object
+      properties:
+        maxOrders: { type: integer }
+        isBlocked: { type: boolean }
+        note: { type: string }
+
+    # --- Admin Stats ---
+    AdminStats:
+      type: object
+      required: [totalOrders, pendingOrders, totalCustomOrders, pendingCustomOrders, totalRevenue, todayOrders, totalProducts]
+      properties:
+        totalOrders: { type: integer }
+        pendingOrders: { type: integer }
+        totalCustomOrders: { type: integer }
+        pendingCustomOrders: { type: integer }
+        totalRevenue: { type: number }
+        todayOrders: { type: integer }
+        totalProducts: { type: integer }
+        recentOrders:
+          type: array
+          items:
+            $ref: "#/components/schemas/Order"
+
+    # --- Storage ---
+    UploadUrlRequest:
+      type: object
+      required: [name, size, contentType]
+      properties:
+        name: { type: string, minLength: 1 }
+        size: { type: integer, minimum: 1 }
+        contentType: { type: string, minLength: 1 }
+
+    UploadUrlResponse:
+      type: object
+      required: [uploadURL, objectPath]
+      properties:
+        uploadURL: { type: string, format: uri }
+        objectPath: { type: string }
+        metadata:
+          $ref: '#/components/schemas/UploadUrlRequest'

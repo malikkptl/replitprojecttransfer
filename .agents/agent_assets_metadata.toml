@@ -1,0 +1,62 @@
+uploads = []
+outputs = []
+
+[[generated]]
+id = "5vSiUHKtwyY384lhFgdEU"
+uri = "file://artifacts/z-bakers/src/assets/hero.png"
+type = "image"
+title = "Hero banner with pastries"
+
+[[generated]]
+id = "z79JlGULB-2qCGsV4nD5U"
+uri = "file://artifacts/z-bakers/src/assets/chocolate-cake.png"
+type = "image"
+title = "Chocolate cake product"
+
+[[generated]]
+id = "G3WcHYQwvbAjvDrbDn4Ji"
+uri = "file://artifacts/z-bakers/src/assets/croissants.png"
+type = "image"
+title = "Croissants product"
+
+[[generated]]
+id = "G0HJniLg3HDPNiibFAooG"
+uri = "file://artifacts/z-bakers/src/assets/macarons.png"
+type = "image"
+title = "Macarons product"
+
+[[generated]]
+id = "5HVLnDK57Xyan9QXMRmuF"
+uri = "file://artifacts/z-bakers/src/assets/sourdough.png"
+type = "image"
+title = "Sourdough bread product"
+
+[[generated]]
+id = "T1dbACkG0N6gZvOLKVcN0"
+uri = "file://artifacts/z-bakers/src/assets/cookies.png"
+type = "image"
+title = "Cookies product"
+
+[[generated]]
+id = "z6SelD7sxyHrmEhoLvNMk"
+uri = "file://artifacts/z-bakers/src/assets/strawberry-tart.png"
+type = "image"
+title = "Strawberry tart product"
+
+[[generated]]
+id = "L6MBZhGZ0yE3m5Z9PRWIf"
+uri = "file://artifacts/z-bakers/src/assets/cupcakes.png"
+type = "image"
+title = "Cupcakes product"
+
+[[generated]]
+id = "1q3xah547wHfhWYsP7f9n"
+uri = "file://artifacts/z-bakers/src/assets/cinnamon-rolls.png"
+type = "image"
+title = "Cinnamon rolls product"
+
+[[generated]]
+id = "h80o7fvWx1ycHtC4LQEt_"
+uri = "file://artifacts/z-bakers/src/assets/gallery-1.png"
+type = "image"
+title = "Elegant wedding cake"
