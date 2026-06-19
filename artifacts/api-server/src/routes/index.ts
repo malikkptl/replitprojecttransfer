@@ -8,6 +8,7 @@ import galleryRouter from "./gallery";
 import pickupSlotsRouter from "./pickup_slots";
 import adminRouter from "./admin";
 import storageRouter from "./storage";
+import loyaltyRouter from "./loyalty";
 
 const router: IRouter = Router();
 
@@ -20,5 +21,6 @@ router.use(galleryRouter);
 router.use(pickupSlotsRouter);
 router.use(adminRouter);
 router.use(storageRouter);
+router.use(loyaltyRouter);
 
 export default router;

@@ -33,6 +33,7 @@ import type {
   ListOrdersParams,
   ListPickupSlotsParams,
   ListProductsParams,
+  LoyaltyCard,
   Order,
   OrderInput,
   PickupSlot,
@@ -41,6 +42,7 @@ import type {
   Product,
   ProductInput,
   ProductUpdate,
+  RegisterLoyaltyBody,
   StatusUpdate,
   UploadUrlRequest,
   UploadUrlResponse
@@ -2158,4 +2160,145 @@ export function useGetStorageObject<TData = Awaited<ReturnType<typeof getStorage
 
 
 
+
+export const getCheckLoyaltyCardUrl = () => {
+
+
+
+
+  return `/api/loyalty/check`
+}
+
+/**
+ * @summary Look up a loyalty card by phone number (or register a new one)
+ */
+export const checkLoyaltyCard = async (registerLoyaltyBody: RegisterLoyaltyBody, options?: RequestInit): Promise<LoyaltyCard> => {
+
+  return customFetch<LoyaltyCard>(getCheckLoyaltyCardUrl(),
+  {
+    ...options,
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json', ...options?.headers },
+    body: JSON.stringify(
+      registerLoyaltyBody,)
+  }
+);}
+
+
+
+
+export const getCheckLoyaltyCardMutationOptions = <TError = ErrorType<unknown>,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof checkLoyaltyCard>>, TError,{data: BodyType<RegisterLoyaltyBody>}, TContext>, request?: SecondParameter<typeof customFetch>}
+): UseMutationOptions<Awaited<ReturnType<typeof checkLoyaltyCard>>, TError,{data: BodyType<RegisterLoyaltyBody>}, TContext> => {
+
+const mutationKey = ['checkLoyaltyCard'];
+const {mutation: mutationOptions, request: requestOptions} = options ?
+      options.mutation && 'mutationKey' in options.mutation && options.mutation.mutationKey ?
+      options
+      : {...options, mutation: {...options.mutation, mutationKey}}
+      : {mutation: { mutationKey, }, request: undefined};
+
+
+
+
+      const mutationFn: MutationFunction<Awaited<ReturnType<typeof checkLoyaltyCard>>, {data: BodyType<RegisterLoyaltyBody>}> = (props) => {
+          const {data} = props ?? {};
+
+          return  checkLoyaltyCard(data,requestOptions)
+        }
+
+
+
+
+
+
+  return  { mutationFn, ...mutationOptions }}
+
+    export type CheckLoyaltyCardMutationResult = NonNullable<Awaited<ReturnType<typeof checkLoyaltyCard>>>
+    export type CheckLoyaltyCardMutationBody = BodyType<RegisterLoyaltyBody>
+    export type CheckLoyaltyCardMutationError = ErrorType<unknown>
+
+    /**
+ * @summary Look up a loyalty card by phone number (or register a new one)
+ */
+export const useCheckLoyaltyCard = <TError = ErrorType<unknown>,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof checkLoyaltyCard>>, TError,{data: BodyType<RegisterLoyaltyBody>}, TContext>, request?: SecondParameter<typeof customFetch>}
+ ): UseMutationResult<
+        Awaited<ReturnType<typeof checkLoyaltyCard>>,
+        TError,
+        {data: BodyType<RegisterLoyaltyBody>},
+        TContext
+      > => {
+      return useMutation(getCheckLoyaltyCardMutationOptions(options));
+    }
+
+export const getAddLoyaltyStampUrl = (phone: string,) => {
+
+
+
+
+  return `/api/loyalty/${phone}/stamp`
+}
+
+/**
+ * @summary Add a stamp to a loyalty card (admin use)
+ */
+export const addLoyaltyStamp = async (phone: string, options?: RequestInit): Promise<LoyaltyCard> => {
+
+  return customFetch<LoyaltyCard>(getAddLoyaltyStampUrl(phone),
+  {
+    ...options,
+    method: 'POST'
+
+
+  }
+);}
+
+
+
+
+export const getAddLoyaltyStampMutationOptions = <TError = ErrorType<ErrorEnvelope>,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof addLoyaltyStamp>>, TError,{phone: string}, TContext>, request?: SecondParameter<typeof customFetch>}
+): UseMutationOptions<Awaited<ReturnType<typeof addLoyaltyStamp>>, TError,{phone: string}, TContext> => {
+
+const mutationKey = ['addLoyaltyStamp'];
+const {mutation: mutationOptions, request: requestOptions} = options ?
+      options.mutation && 'mutationKey' in options.mutation && options.mutation.mutationKey ?
+      options
+      : {...options, mutation: {...options.mutation, mutationKey}}
+      : {mutation: { mutationKey, }, request: undefined};
+
+
+
+
+      const mutationFn: MutationFunction<Awaited<ReturnType<typeof addLoyaltyStamp>>, {phone: string}> = (props) => {
+          const {phone} = props ?? {};
+
+          return  addLoyaltyStamp(phone,requestOptions)
+        }
+
+
+
+
+
+
+  return  { mutationFn, ...mutationOptions }}
+
+    export type AddLoyaltyStampMutationResult = NonNullable<Awaited<ReturnType<typeof addLoyaltyStamp>>>
+
+    export type AddLoyaltyStampMutationError = ErrorType<ErrorEnvelope>
+
+    /**
+ * @summary Add a stamp to a loyalty card (admin use)
+ */
+export const useAddLoyaltyStamp = <TError = ErrorType<ErrorEnvelope>,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof addLoyaltyStamp>>, TError,{phone: string}, TContext>, request?: SecondParameter<typeof customFetch>}
+ ): UseMutationResult<
+        Awaited<ReturnType<typeof addLoyaltyStamp>>,
+        TError,
+        {phone: string},
+        TContext
+      > => {
+      return useMutation(getAddLoyaltyStampMutationOptions(options));
+    }
 

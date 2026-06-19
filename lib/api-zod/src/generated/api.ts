@@ -594,3 +594,45 @@ export const GetStorageObjectParams = zod.object({
 })
 
 
+/**
+ * @summary Look up a loyalty card by phone number (or register a new one)
+ */
+export const checkLoyaltyCardBodyPhoneMin = 10;
+
+
+
+
+export const CheckLoyaltyCardBody = zod.object({
+  "phone": zod.string().min(checkLoyaltyCardBodyPhoneMin),
+  "name": zod.string().min(1)
+})
+
+export const CheckLoyaltyCardResponse = zod.object({
+  "id": zod.number(),
+  "phone": zod.string(),
+  "name": zod.string(),
+  "stamps": zod.number(),
+  "freeItemsEarned": zod.number(),
+  "createdAt": zod.coerce.date(),
+  "updatedAt": zod.coerce.date()
+})
+
+
+/**
+ * @summary Add a stamp to a loyalty card (admin use)
+ */
+export const AddLoyaltyStampParams = zod.object({
+  "phone": zod.coerce.string()
+})
+
+export const AddLoyaltyStampResponse = zod.object({
+  "id": zod.number(),
+  "phone": zod.string(),
+  "name": zod.string(),
+  "stamps": zod.number(),
+  "freeItemsEarned": zod.number(),
+  "createdAt": zod.coerce.date(),
+  "updatedAt": zod.coerce.date()
+})
+
+

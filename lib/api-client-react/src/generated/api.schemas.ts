@@ -221,6 +221,23 @@ export interface AdminStats {
   recentOrders?: Order[];
 }
 
+export interface LoyaltyCard {
+  id: number;
+  phone: string;
+  name: string;
+  stamps: number;
+  freeItemsEarned: number;
+  createdAt: string;
+  updatedAt: string;
+}
+
+export interface RegisterLoyaltyBody {
+  /** @minLength 10 */
+  phone: string;
+  /** @minLength 1 */
+  name: string;
+}
+
 export interface UploadUrlRequest {
   /** @minLength 1 */
   name: string;

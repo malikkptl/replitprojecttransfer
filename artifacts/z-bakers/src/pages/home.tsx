@@ -4,7 +4,8 @@ import logoPath from "@assets/image-1781794511944_1781799029064.png";
 const heroImg = "https://images.unsplash.com/photo-1558961363-fa8fdf82db35?w=1600&q=80";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
-import { ArrowRight, Star } from "lucide-react";
+import { ArrowRight, Star, Gift, BadgeCheck } from "lucide-react";
+import { LoyaltyCardChecker } from "@/components/loyalty-card";
 
 export default function Home() {
   const { data: featuredProducts, isLoading } = useGetFeaturedProducts();
@@ -180,6 +181,64 @@ export default function Home() {
               <Link href="/menu">View Full Menu</Link>
             </Button>
           </div>
+        </div>
+      </section>
+
+      {/* ── Loyalty Rewards ── */}
+      <section className="py-24 bg-[#fdf8f0]">
+        <div className="container mx-auto px-4 max-w-5xl">
+          <div className="text-center mb-12">
+            <p className="text-[10px] tracking-[0.45em] uppercase text-[#b8860b] font-bold mb-3">
+              Loyalty Programme
+            </p>
+            <h2 className="text-4xl md:text-5xl font-serif text-[#3b1f0f] mb-4">
+              Your Rewards Card
+            </h2>
+            <div className="flex items-center justify-center gap-3 mb-5">
+              <span className="block w-16 h-px bg-[#b8860b]/40" />
+              <span className="text-[#b8860b]">✦</span>
+              <span className="block w-16 h-px bg-[#b8860b]/40" />
+            </div>
+            <p className="text-[#5c3d2e]/65 max-w-xl mx-auto text-sm md:text-base">
+              Every order earns you a stamp. Fill your card with <strong>10 stamps</strong> and
+              get a <strong>free item</strong> of your choice — our way of saying thank you.
+            </p>
+          </div>
+
+          {/* How it works */}
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-6 mb-12">
+            {[
+              {
+                icon: <BadgeCheck className="w-6 h-6 text-[#b8860b]" />,
+                title: "Place an order",
+                desc: "Shop in store or order online — every purchase counts.",
+              },
+              {
+                icon: <Gift className="w-6 h-6 text-[#b8860b]" />,
+                title: "Earn a stamp",
+                desc: "Our team adds a stamp to your card for each order.",
+              },
+              {
+                icon: <Star className="w-6 h-6 text-[#b8860b]" />,
+                title: "Get a free item",
+                desc: "10 stamps = 1 free item of your choice. No expiry.",
+              },
+            ].map(step => (
+              <div
+                key={step.title}
+                className="flex flex-col items-center text-center p-6 rounded-2xl border border-[#5c3d2e]/10 bg-white shadow-sm"
+              >
+                <div className="w-12 h-12 rounded-full bg-[#b8860b]/10 flex items-center justify-center mb-4">
+                  {step.icon}
+                </div>
+                <p className="font-serif text-lg text-[#3b1f0f] font-bold mb-2">{step.title}</p>
+                <p className="text-sm text-[#5c3d2e]/65 leading-relaxed">{step.desc}</p>
+              </div>
+            ))}
+          </div>
+
+          {/* Interactive checker */}
+          <LoyaltyCardChecker />
         </div>
       </section>
 

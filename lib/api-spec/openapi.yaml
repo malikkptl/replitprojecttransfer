@@ -25,6 +25,8 @@ tags:
     description: Admin operations
   - name: Storage
     description: Object storage upload and serving endpoints
+  - name: Loyalty
+    description: Customer loyalty stamp card program
 
 paths:
   /healthz:
@@ -582,6 +584,50 @@ paths:
               schema:
                 $ref: '#/components/schemas/ErrorEnvelope'
 
+  # --- Loyalty ---
+  /loyalty/check:
+    post:
+      operationId: checkLoyaltyCard
+      tags: [Loyalty]
+      summary: Look up a loyalty card by phone number (or register a new one)
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/RegisterLoyaltyBody'
+      responses:
+        '200':
+          description: Loyalty card
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/LoyaltyCard'
+
+  /loyalty/{phone}/stamp:
+    post:
+      operationId: addLoyaltyStamp
+      tags: [Loyalty]
+      summary: Add a stamp to a loyalty card (admin use)
+      parameters:
+        - name: phone
+          in: path
+          required: true
+          schema: { type: string }
+      responses:
+        '200':
+          description: Updated loyalty card
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/LoyaltyCard'
+        '404':
+          description: Card not found
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+
 components:
   schemas:
     HealthStatus:
@@ -838,6 +884,26 @@ components:
           type: array
           items:
             $ref: "#/components/schemas/Order"
+
+    # --- Loyalty ---
+    LoyaltyCard:
+      type: object
+      required: [id, phone, name, stamps, freeItemsEarned, createdAt, updatedAt]
+      properties:
+        id: { type: integer }
+        phone: { type: string }
+        name: { type: string }
+        stamps: { type: integer }
+        freeItemsEarned: { type: integer }
+        createdAt: { type: string, format: date-time }
+        updatedAt: { type: string, format: date-time }
+
+    RegisterLoyaltyBody:
+      type: object
+      required: [phone, name]
+      properties:
+        phone: { type: string, minLength: 10 }
+        name: { type: string, minLength: 1 }
 
     # --- Storage ---
     UploadUrlRequest:
