@@ -1,0 +1,56 @@
+This is my designed website: `https://7ca5b4ec-c97b-4639-9e6a-d43997f49430-00-1709obpskbdt7.pike.replit.dev/`
+
+I need to implement the following functionalities:
+
+**1. Admin Panel:**
+    *   Create a secure administrator panel.
+    *   Implement a login system with the following credentials:
+        *   Email: `malikkptl@gmail.com`
+        *   Password: `admin12345`
+    *   Include a logout option for administrators.
+
+**2. Admin Panel - Menu Management:**
+    *   Within the admin panel, allow for the addition of new menu items.
+    *   Provide functionality to:
+        *   Change the associated picture for each menu item.
+        *   Edit the name of each menu item.
+        *   Edit the price of each menu item.
+
+**3. Menu Structure and Item Addition:**
+    *   Implement a dropdown bar within the menu section with the following categories:
+        1.  Cake
+        2.  Biscuit
+        3.  Bread
+        4.  Shakes
+        5.  Drinks
+        6.  Pastries
+        7.  Patties
+        8.  Lunch (including sub-options: Pizza, Pasta, Chat)
+        9.  Beverages
+    *   Incorporate an option within each category to add new items to the menu.
+
+**4. Custom Cake Design - Visual Enhancements:**
+    *   For the "Design Your Custom Cake" feature, which currently offers various customization options, integrate relevant reference pictures.
+    *   These pictures should visually demonstrate different cake sizes and designs to help customers understand the final appearance based on their selections.
+    *   Develop an agent capable of generating visual cake models (renderings) based on the customer's input specifications.
+
+**5. Order Fulfillment - WhatsApp Integration:**
+    *   Upon order completion, automatically send the order details to WhatsApp.
+
+**6. Order Summary and Calculation Enhancements:**
+    *   **Subtotal Calculation:** The current order summary does not display the subtotal. Implement a calculator within the order section to accurately compute and display the subtotal.
+    *   **GST Application:** Automatically add an 18% Goods and Services Tax (GST) to all orders after the subtotal has been calculated.
+    *   **Grand Total Display:** Add a clear line item labeled "Grand Total" below the GST to show the final payable amount.
+
+**7. Gallery Functionality:**
+    *   Implement an option for users to upload pictures to the website's gallery.
+
+**8. Gallery Image Visibility:**
+    *   Ensure that all pictures uploaded to the gallery are consistently visible.
+
+**9. Website QR Code:**
+    *   Generate a QR code that links to this website.
+    *   Display this QR code prominently in the footer/bottom area of the website's front page for easy access.
+
+**10. Android Application Development:**
+    *   Develop a native Android application (`.APK` format) that incorporates all the functionalities and features described above, ensuring it utilizes the latest Android development standards and practices.

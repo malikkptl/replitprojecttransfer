@@ -15,7 +15,6 @@ interface CartStore {
   removeItem: (productId: number) => void;
   updateQuantity: (productId: number, quantity: number) => void;
   clearCart: () => void;
-  total: number;
   itemCount: number;
 }
 
@@ -26,17 +25,17 @@ export const useCart = create<CartStore>()(
       addItem: (item) => {
         const items = get().items;
         const existingItem = items.find((i) => i.productId === item.productId);
-        
+        const normalizedItem = { ...item, price: Number(item.price) };
         if (existingItem) {
           set({
-            items: items.map((i) => 
-              i.productId === item.productId 
-                ? { ...i, quantity: i.quantity + item.quantity } 
+            items: items.map((i) =>
+              i.productId === item.productId
+                ? { ...i, quantity: i.quantity + item.quantity }
                 : i
-            )
+            ),
           });
         } else {
-          set({ items: [...items, item] });
+          set({ items: [...items, normalizedItem] });
         }
       },
       removeItem: (productId) => {
@@ -48,21 +47,22 @@ export const useCart = create<CartStore>()(
           return;
         }
         set({
-          items: get().items.map((i) => 
+          items: get().items.map((i) =>
             i.productId === productId ? { ...i, quantity } : i
-          )
+          ),
         });
       },
       clearCart: () => set({ items: [] }),
-      get total() {
-        return get().items.reduce((sum, item) => sum + (item.price * item.quantity), 0);
-      },
       get itemCount() {
         return get().items.reduce((count, item) => count + item.quantity, 0);
-      }
+      },
     }),
-    {
-      name: 'z-bakers-cart',
-    }
+    { name: 'z-bakers-cart' }
   )
 );
+
+export function cartSubtotal(items: CartItem[]) {
+  return items.reduce((sum, item) => sum + Number(item.price) * item.quantity, 0);
+}
+
+export const GST_RATE = 0.18;

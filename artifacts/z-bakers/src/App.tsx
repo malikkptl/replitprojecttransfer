@@ -23,6 +23,8 @@ import AdminCustomOrders from "@/pages/admin/custom-orders";
 import AdminProducts from "@/pages/admin/products";
 import AdminGallery from "@/pages/admin/gallery";
 import AdminPickupSlots from "@/pages/admin/pickup-slots";
+import AdminLoyalty from "@/pages/admin/loyalty";
+import AdminLogin from "@/pages/admin/login";
 
 const queryClient = new QueryClient({
   defaultOptions: {
@@ -39,6 +41,8 @@ function App() {
       <TooltipProvider>
         <WouterRouter base={import.meta.env.BASE_URL.replace(/\/$/, "")}>
           <Switch>
+            <Route path="/admin/login" component={AdminLogin} />
+
             <Route path="/admin" nest>
               <AdminLayout>
                 <Switch>
@@ -48,6 +52,7 @@ function App() {
                   <Route path="/products" component={AdminProducts} />
                   <Route path="/gallery" component={AdminGallery} />
                   <Route path="/pickup-slots" component={AdminPickupSlots} />
+                  <Route path="/loyalty" component={AdminLoyalty} />
                   <Route component={NotFound} />
                 </Switch>
               </AdminLayout>
